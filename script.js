@@ -1,3 +1,65 @@
+let innstillinger = JSON.parse(localStorage.getItem("treningsInnstillinger")) || {
+  fargeblind: false,
+  hoyKontrast: false,
+  storTekst: false,
+  redusertAnimasjon: false
+};
+
+function brukInnstillinger() {
+  document.body.classList.toggle("fargeblind", innstillinger.fargeblind);
+  document.body.classList.toggle("hoy-kontrast", innstillinger.hoyKontrast);
+  document.body.classList.toggle("stor-tekst", innstillinger.storTekst);
+  document.body.classList.toggle("redusert-animasjon", innstillinger.redusertAnimasjon);
+
+  document.getElementById("fargeblind-modus").checked = innstillinger.fargeblind;
+  document.getElementById("hoy-kontrast").checked = innstillinger.hoyKontrast;
+  document.getElementById("stor-tekst").checked = innstillinger.storTekst;
+  document.getElementById("redusert-animasjon").checked = innstillinger.redusertAnimasjon;
+}
+
+function lagreInnstillinger() {
+  localStorage.setItem("treningsInnstillinger", JSON.stringify(innstillinger));
+  brukInnstillinger();
+}
+
+function aapneInnstillinger() {
+  brukInnstillinger();
+  document.getElementById("innstillinger-dialog").showModal();
+}
+
+function lukkInnstillinger() {
+  document.getElementById("innstillinger-dialog").close();
+}
+
+function tilbakestillInnstillinger() {
+  innstillinger = {
+    fargeblind: false,
+    hoyKontrast: false,
+    storTekst: false,
+    redusertAnimasjon: false
+  };
+  lagreInnstillinger();
+}
+
+document.getElementById("fargeblind-modus").addEventListener("change", function() {
+  innstillinger.fargeblind = this.checked;
+  lagreInnstillinger();
+});
+document.getElementById("hoy-kontrast").addEventListener("change", function() {
+  innstillinger.hoyKontrast = this.checked;
+  lagreInnstillinger();
+});
+document.getElementById("stor-tekst").addEventListener("change", function() {
+  innstillinger.storTekst = this.checked;
+  lagreInnstillinger();
+});
+document.getElementById("redusert-animasjon").addEventListener("change", function() {
+  innstillinger.redusertAnimasjon = this.checked;
+  lagreInnstillinger();
+});
+
+brukInnstillinger();
+
 let bruker = "";
 let valgtDag = "Mandag";
 let alleBrukere = JSON.parse(localStorage.getItem("treningsBrukere")) || {
@@ -113,7 +175,7 @@ function oppdaterSkjerm() {
       <span class="${klasse}">${dagensOvelser[i].navn}</span>
       <div>
         <button onclick="fullforOvelse(${i})">Ferdig</button>
-        <button onclick="slettOvelse(${i})" style="background:red;">Slett</button>
+        <button onclick="slettOvelse(${i})" style="background:var(--farlig);">Slett</button>
       </div>
     `;
     liste.appendChild(li);

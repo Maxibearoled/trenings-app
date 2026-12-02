@@ -1,3 +1,9 @@
+:root {
+  --primar: #2b7cff;
+  --primar-hover: #1a5cc8;
+  --farlig: #cc0000;
+}
+
 body {
   font-family: Arial, sans-serif;
   background-color: #f0f0f0;
@@ -21,13 +27,13 @@ button {
   padding: 8px 12px;
   margin: 3px;
   cursor: pointer;
-  background-color: #2b7cff;
+  background-color: var(--primar);
   color: white;
   border: none;
 }
 
 button:hover {
-  background-color: #1a5cc8;
+  background-color: var(--primar-hover);
 }
 
 input {
@@ -51,3 +57,90 @@ li {
   text-decoration: line-through;
   color: gray;
 }
+
+.topp {
+  position: relative;
+}
+
+.settings {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+}
+
+#innstillinger-dialog {
+  width: min(420px, calc(100% - 40px));
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 18px;
+}
+
+#innstillinger-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.innstillinger-topp,
+.innstillinger-handlinger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.innstillinger-topp h2 {
+  margin: 0;
+}
+
+.lukke-knapp {
+  font-size: 22px;
+  line-height: 1;
+  padding: 4px 9px;
+}
+
+.innstilling {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.innstillinger-handlinger {
+  margin-top: 15px;
+}
+
+body.fargeblind {
+  --primar: #0072b2;
+  --primar-hover: #005a8c;
+  --farlig: #d55e00;
+}
+
+body.hoy-kontrast {
+  background: #000;
+  color: #fff;
+}
+
+body.hoy-kontrast .boks,
+body.hoy-kontrast #login-boks,
+body.hoy-kontrast .topp,
+body.hoy-kontrast #innstillinger-dialog {
+  background: #000;
+  color: #fff;
+  border: 3px solid #fff;
+}
+
+body.hoy-kontrast input,
+body.hoy-kontrast li,
+body.hoy-kontrast .innstilling {
+  border-color: #fff;
+}
+
+body.stor-tekst {
+  font-size: 120%;
+}
+
+body.redusert-animasjon * {
+  scroll-behavior: auto;
+  transition: none !important;
+  animation: none !important;
+}
+

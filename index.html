@@ -15,6 +15,7 @@
 
   <div id="app" style="display: none;">
     <div class="topp">
+      <button id="settings-knapp" class="settings" type="button" onclick="aapneInnstillinger()" aria-haspopup="dialog">settings</button>
       <h2 id="velkommen"></h2>
       <p>Poeng: <span id="poeng-tekst">0</span></p>
       <button onclick="loggUt()">Logg ut</button>
@@ -51,6 +52,38 @@
       <ul id="leaderboard-liste"></ul>
     </div>
   </div>
+
+  <dialog id="innstillinger-dialog">
+    <div class="innstillinger-topp">
+      <h2>Innstillinger</h2>
+      <button type="button" class="lukke-knapp" onclick="lukkInnstillinger()" aria-label="Lukk innstillinger">×</button>
+    </div>
+
+    <label class="innstilling">
+      <span>Fargeblindmodus</span>
+      <input type="checkbox" id="fargeblind-modus">
+    </label>
+
+    <label class="innstilling">
+      <span>Høy kontrast</span>
+      <input type="checkbox" id="hoy-kontrast">
+    </label>
+
+    <label class="innstilling">
+      <span>Større tekst</span>
+      <input type="checkbox" id="stor-tekst">
+    </label>
+
+    <label class="innstilling">
+      <span>Redusert animasjon</span>
+      <input type="checkbox" id="redusert-animasjon">
+    </label>
+
+    <div class="innstillinger-handlinger">
+      <button type="button" class="tilbakestill-knapp" onclick="tilbakestillInnstillinger()">Tilbakestill</button>
+      <button type="button" onclick="lukkInnstillinger()">Lukk</button>
+    </div>
+  </dialog>
 
   <script src="script.js"></script>
 </body>
