@@ -1,20 +1,17 @@
 let innstillinger = JSON.parse(localStorage.getItem("treningsInnstillinger")) || {
   fargeblind: false,
   hoyKontrast: false,
-  storTekst: false,
-  redusertAnimasjon: false
+  storTekst: false
 };
 
 function brukInnstillinger() {
   document.body.classList.toggle("fargeblind", innstillinger.fargeblind);
   document.body.classList.toggle("hoy-kontrast", innstillinger.hoyKontrast);
   document.body.classList.toggle("stor-tekst", innstillinger.storTekst);
-  document.body.classList.toggle("redusert-animasjon", innstillinger.redusertAnimasjon);
 
   document.getElementById("fargeblind-modus").checked = innstillinger.fargeblind;
   document.getElementById("hoy-kontrast").checked = innstillinger.hoyKontrast;
   document.getElementById("stor-tekst").checked = innstillinger.storTekst;
-  document.getElementById("redusert-animasjon").checked = innstillinger.redusertAnimasjon;
 }
 
 function lagreInnstillinger() {
@@ -35,8 +32,7 @@ function tilbakestillInnstillinger() {
   innstillinger = {
     fargeblind: false,
     hoyKontrast: false,
-    storTekst: false,
-    redusertAnimasjon: false
+    storTekst: false
   };
   lagreInnstillinger();
 }
@@ -53,12 +49,15 @@ document.getElementById("stor-tekst").addEventListener("change", function() {
   innstillinger.storTekst = this.checked;
   lagreInnstillinger();
 });
-document.getElementById("redusert-animasjon").addEventListener("change", function() {
-  innstillinger.redusertAnimasjon = this.checked;
-  lagreInnstillinger();
+brukInnstillinger();
+
+document.getElementById("navn-input").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") loggInn();
 });
 
-brukInnstillinger();
+document.getElementById("innstillinger-dialog").addEventListener("click", function(event) {
+  if (event.target === this) lukkInnstillinger();
+});
 
 let bruker = "";
 let valgtDag = "Mandag";
@@ -73,11 +72,14 @@ function lagre() {
 }
 
 function loggInn() {
-  let navn = document.getElementById("navn-input").value;
+  let navn = document.getElementById("navn-input").value.trim();
+  let feilmelding = document.getElementById("login-feil");
   if (navn == "") {
-    alert("Skriv et navn!");
+    feilmelding.innerText = "Skriv navnet ditt før du logger inn.";
+    document.getElementById("navn-input").focus();
     return;
   }
+  feilmelding.innerText = "";
   bruker = navn;
   if (!alleBrukere[bruker]) {
     alleBrukere[bruker] = {
@@ -167,6 +169,7 @@ function oppdaterSkjerm() {
   let liste = document.getElementById("ovelse-liste");
   liste.innerHTML = "";
   let dagensOvelser = alleBrukere[bruker].plan[valgtDag] || [];
+  document.getElementById("tom-liste").style.display = dagensOvelser.length === 0 ? "block" : "none";
 
   for (let i = 0; i < dagensOvelser.length; i++) {
     let li = document.createElement("li");

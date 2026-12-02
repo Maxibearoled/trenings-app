@@ -9,20 +9,24 @@
 
   <div id="login-boks">
     <h1>Treningsapp</h1>
-    <input type="text" id="navn-input" placeholder="Skriv navnet ditt">
-    <button onclick="loggInn()">Logg inn</button>
+    <p class="login-ingress">Planlegg treningen og følg poengene dine.</p>
+    <div class="login-felt">
+      <input type="text" id="navn-input" placeholder="Skriv navnet ditt" autocomplete="name">
+      <button onclick="loggInn()">Logg inn</button>
+    </div>
+    <p id="login-feil" class="feilmelding" role="alert"></p>
   </div>
 
   <div id="app" style="display: none;">
     <div class="topp">
-      <button id="settings-knapp" class="settings" type="button" onclick="aapneInnstillinger()" aria-haspopup="dialog">settings</button>
+      <button id="settings-knapp" class="settings" type="button" onclick="aapneInnstillinger()" aria-haspopup="dialog">Innstillinger</button>
       <h2 id="velkommen"></h2>
       <p>Poeng: <span id="poeng-tekst">0</span></p>
       <button onclick="loggUt()">Logg ut</button>
     </div>
 
     <div class="boks">
-      <h3>Ferdige treningsplaner</h3>
+      <h3>Velg treningsplan</h3>
       <button onclick="velgPlan('nybegynner')">Fullkropp Nybegynner</button>
       <button onclick="velgPlan('styrke')">Styrke 3 dager</button>
       <button onclick="velgPlan('kondis')">Kondisjon</button>
@@ -44,6 +48,7 @@
       <input type="text" id="ovelse-input" placeholder="Ny øvelse (f.eks. 3x10 Benkpress)">
       <button onclick="leggTilOvelse()">Legg til</button>
 
+      <p id="tom-liste" class="tom-liste">Ingen øvelser lagt til denne dagen.</p>
       <ul id="ovelse-liste"></ul>
     </div>
 
@@ -72,11 +77,6 @@
     <label class="innstilling">
       <span>Større tekst</span>
       <input type="checkbox" id="stor-tekst">
-    </label>
-
-    <label class="innstilling">
-      <span>Redusert animasjon</span>
-      <input type="checkbox" id="redusert-animasjon">
     </label>
 
     <div class="innstillinger-handlinger">

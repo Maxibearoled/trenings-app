@@ -1,14 +1,23 @@
 :root {
-  --primar: #2b7cff;
-  --primar-hover: #1a5cc8;
-  --farlig: #cc0000;
+  --primar: #087f8c;
+  --primar-hover: #05616b;
+  --primar-soft: #dff3f3;
+  --farlig: #a23b2a;
+  --bakgrunn: #edf2ed;
+  --kort: #fffdf8;
+  --tekst: #1f2a24;
+  --kant: #cad4cb;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background-color: #f0f0f0;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  background:
+    radial-gradient(circle at top right, rgba(240, 180, 74, 0.18), transparent 260px),
+    linear-gradient(135deg, var(--bakgrunn) 0%, #f8f5ed 100%);
+  color: var(--tekst);
   margin: 0;
   padding: 20px;
+  min-height: 100vh;
 }
 
 #login-boks, #app {
@@ -17,23 +26,46 @@ body {
 }
 
 .boks, #login-boks, .topp {
-  background: white;
+  background: var(--kort);
   padding: 15px;
   margin-bottom: 15px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--kant);
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(31, 68, 51, 0.10);
 }
 
 button {
-  padding: 8px 12px;
+  padding: 9px 14px;
   margin: 3px;
   cursor: pointer;
   background-color: var(--primar);
   color: white;
   border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 0.18s ease, transform 0.18s ease;
 }
 
 button:hover {
   background-color: var(--primar-hover);
+  transform: translateY(-1px);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #e2a42b;
+  outline-offset: 3px;
+}
+
+.settings {
+  background: #fff;
+  color: var(--tekst);
+  border: 1px solid var(--kant);
+}
+
+.settings:hover {
+  background: var(--primar-soft);
+  color: var(--tekst);
 }
 
 input {
@@ -111,10 +143,23 @@ li {
 body.fargeblind {
   --primar: #0072b2;
   --primar-hover: #005a8c;
+  --primar-soft: #d9edf7;
   --farlig: #d55e00;
+  --bakgrunn: #f1f4f7;
+  --kort: #ffffff;
+  --tekst: #1a2633;
+  --kant: #98a9bb;
 }
 
 body.hoy-kontrast {
+  --primar: #005fcc;
+  --primar-hover: #003b80;
+  --primar-soft: #d9eaff;
+  --farlig: #b30000;
+  --bakgrunn: #000;
+  --kort: #000;
+  --tekst: #fff;
+  --kant: #fff;
   background: #000;
   color: #fff;
 }
@@ -134,13 +179,98 @@ body.hoy-kontrast .innstilling {
   border-color: #fff;
 }
 
+body.hoy-kontrast .settings {
+  background: #000;
+  color: #fff;
+  border: 2px solid #fff;
+}
+
+body.hoy-kontrast .login-ingress,
+body.hoy-kontrast .tom-liste {
+  color: #fff;
+}
+
 body.stor-tekst {
   font-size: 120%;
 }
 
-body.redusert-animasjon * {
-  scroll-behavior: auto;
-  transition: none !important;
-  animation: none !important;
+.login-ingress {
+  color: #5b667a;
+}
+
+.login-felt {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.login-felt input {
+  flex: 1;
+  width: auto;
+  border: 1px solid #aeb9ca;
+  border-radius: 8px;
+}
+
+.feilmelding {
+  min-height: 20px;
+  color: #b42318;
+  margin: 8px 0 0;
+}
+
+.tom-liste {
+  color: #68758a;
+  border: 1px dashed #bcc7d6;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+
+#dager-knapper {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+#dager-knapper button {
+  margin: 0;
+}
+
+#ovelse-liste li {
+  align-items: center;
+  gap: 12px;
+  background: var(--primar-soft);
+  border: 1px solid var(--kant);
+  border-radius: 8px;
+  margin-bottom: 6px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  #dager-knapper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .login-felt {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .login-felt input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  #ovelse-liste li {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .settings {
+    position: static;
+    float: right;
+  }
 }
 
